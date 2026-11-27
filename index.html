@@ -21,122 +21,135 @@
   header { padding: 22px 0 14px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
   h1 { font-size: 1.35rem; margin: 0; }
   header p { margin: 0; color: var(--muted); font-size: .9rem; }
-
-  .player { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
-  .player video { display: block; width: 100%; aspect-ratio: 16 / 9; background: var(--stage); }
-  .bar { display: flex; align-items: center; gap: 10px; padding: 10px 12px; }
-  .now { flex: 1; min-width: 0; }
-  .now small { display: block; color: var(--muted); font-size: .78rem; }
-  .now strong { display: block; font-size: 1.05rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   button { font: inherit; cursor: pointer; }
-  .nav { border: 1px solid var(--line); background: transparent; color: var(--ink);
-    border-radius: 999px; padding: 7px 14px; white-space: nowrap; }
-  .nav:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
-  .nav:disabled { opacity: .35; cursor: default; }
-  .opts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 0 12px 12px; color: var(--muted); font-size: .85rem; }
-  .opts label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
-  .opts select { font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 2px 6px; }
 
   h2 { font-size: 1rem; margin: 26px 0 10px; display: flex; align-items: center; gap: 8px; }
   h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
   .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
   @media (max-width: 860px) { .grid { grid-template-columns: repeat(2, 1fr); } }
-  .card { text-align: left; padding: 0; border: 2px solid transparent; border-radius: 12px; overflow: hidden;
+  .card { display: flex; flex-direction: column; border-radius: 12px; overflow: hidden;
     background: var(--card); color: var(--ink); box-shadow: 0 0 0 1px var(--line); }
-  .card:hover { box-shadow: 0 0 0 1px var(--accent); }
-  .card.active { border-color: var(--accent); box-shadow: none; }
-  .thumb { position: relative; aspect-ratio: 16 / 9; background: var(--stage); }
+  .thumb { aspect-ratio: 16 / 9; background: var(--stage); }
   .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .dur { position: absolute; right: 6px; bottom: 6px; background: rgba(0,0,0,.72); color: #fff;
-    font-size: .72rem; padding: 1px 6px; border-radius: 4px; font-variant-numeric: tabular-nums; }
-  .playing { position: absolute; left: 6px; top: 6px; background: var(--accent); color: var(--accent-ink);
-    font-size: .72rem; padding: 1px 7px; border-radius: 4px; display: none; }
-  .card.active .playing { display: block; }
-  .meta { padding: 8px 10px 10px; }
+  .meta { padding: 8px 10px 8px; flex: 1; }
   .meta small { color: var(--muted); font-size: .76rem; }
   .meta div { font-weight: 600; font-size: .95rem; }
+  .vbtns { display: flex; gap: 8px; padding: 0 10px 10px; }
+  .vbtn { flex: 1; border: 1px solid var(--line); background: transparent; color: var(--ink);
+    border-radius: 999px; padding: 6px 8px; font-size: .85rem; white-space: nowrap; }
+  .vbtn.new { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
+  .vbtn:hover:not(:disabled) { filter: brightness(1.08); border-color: var(--accent); }
+  .vbtn:disabled { opacity: .35; cursor: default; }
   footer { margin-top: 32px; color: var(--muted); font-size: .8rem; text-align: center; }
+
+  dialog { width: min(960px, 96vw); max-height: 96vh; padding: 0; border: 0; border-radius: 14px;
+    background: var(--card); color: var(--ink); overflow: hidden; }
+  dialog::backdrop { background: rgba(0,0,0,.72); }
+  dialog video { display: block; width: 100%; aspect-ratio: 16 / 9; background: var(--stage); }
+  .dh { display: flex; align-items: center; gap: 10px; padding: 10px 12px; flex-wrap: wrap; }
+  .now { flex: 1; min-width: 0; }
+  .now small { display: block; color: var(--muted); font-size: .78rem; }
+  .now strong { display: block; font-size: 1.05rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .tabs { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+  .tab { border: 0; background: transparent; color: var(--ink); padding: 6px 14px; font-size: .85rem; }
+  .tab.on { background: var(--accent); color: var(--accent-ink); font-weight: 600; }
+  .tab:disabled { opacity: .35; cursor: default; }
+  .x { border: 1px solid var(--line); background: transparent; color: var(--ink); border-radius: 999px;
+    width: 34px; height: 34px; font-size: 1.1rem; line-height: 1; }
+  .opts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 0 12px 12px; color: var(--muted); font-size: .85rem; }
+  .opts select { font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 6px; padding: 2px 6px; }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
     <h1>KIBO D冊教學影片</h1>
-    <p>共 16 課｜暫時提供檢視用，請勿轉傳</p>
+    <p>共 20 課｜每課可選「新版（可可老師）」或「舊版（Dora 老師）」｜暫時提供檢視用，請勿轉傳</p>
   </header>
-
-  <section class="player">
-    <video id="v" controls playsinline preload="metadata"></video>
-    <div class="bar">
-      <button class="nav" id="prev">‹ 上一課</button>
-      <div class="now"><small id="nowUnit"></small><strong id="nowTitle"></strong></div>
-      <button class="nav" id="next">下一課 ›</button>
-    </div>
-    <div class="opts">
-      <label><input type="checkbox" id="auto" checked> 播完自動接下一課</label>
-      <label>播放速度
-        <select id="rate"><option>0.75</option><option selected>1</option><option>1.25</option><option>1.5</option><option>2</option></select>
-      </label>
-    </div>
-  </section>
-
   <div id="list"></div>
-  <footer>影片為網頁用 720p 壓縮版，畫質略低於原始 1080p 成片。</footer>
+  <footer>影片為網頁用 720p 壓縮版，畫質略低於原始 1080p 成片。第 5 單元只有新版。</footer>
 </div>
 
+<dialog id="dlg">
+  <video id="v" controls playsinline preload="metadata"></video>
+  <div class="dh">
+    <div class="now"><small id="nowUnit"></small><strong id="nowTitle"></strong></div>
+    <div class="tabs"><button class="tab" id="tNew">新版</button><button class="tab" id="tOld">舊版</button></div>
+    <button class="x" id="close" aria-label="關閉">✕</button>
+  </div>
+  <div class="opts">
+    <label>播放速度
+      <select id="rate"><option>0.75</option><option selected>1</option><option>1.25</option><option>1.5</option><option>2</option></select>
+    </label>
+    <span id="verNote"></span>
+  </div>
+</dialog>
+
 <script>
-const UNITS = ["第 1 單元", "第 2 單元", "第 3 單元", "第 4 單元"];
+const UNITS = ["第 1 單元", "第 2 單元", "第 3 單元", "第 4 單元", "第 5 單元"];
 const LESSONS = [
-  ["d1-1","我是小幫手",209],["d1-2","親愛的奶奶",238],["d1-3","爸爸去上班",187],["d1-4","我的媽媽是超人",214],
-  ["d2-1","世界真奇妙",228],["d2-2","環遊世界",248],["d2-3","來玩大富翁",241],["d2-4","有趣的節日",240],
-  ["d3-1","美麗的天空",246],["d3-2","與KIBO共舞",262],["d3-3","小小花仙子",243],["d3-4","魔法寶盒",263],
-  ["d4-1","合作的螞蟻",231],["d4-2","小蜜蜂勤做工",264],["d4-3","勇敢的狗狗",255],["d4-4","小鷹快飛",253]
-].map(([id, title, sec]) => ({ id, title, sec, code: id.slice(1), unit: +id[1] - 1 }));
+  ["d1-1","我是小幫手"],["d1-2","親愛的奶奶"],["d1-3","爸爸去上班"],["d1-4","我的媽媽是超人"],
+  ["d2-1","世界真奇妙"],["d2-2","環遊世界"],["d2-3","來玩大富翁"],["d2-4","有趣的節日"],
+  ["d3-1","美麗的天空"],["d3-2","與KIBO共舞"],["d3-3","小小花仙子"],["d3-4","魔法寶盒"],
+  ["d4-1","合作的螞蟻"],["d4-2","小蜜蜂勤做工"],["d4-3","勇敢的狗狗"],["d4-4","小鷹快飛"],
+  ["d5-1","毛毛蟲變變變"],["d5-2","三隻小豬"],["d5-3","KIBO野獸國"],["d5-4","小金魚逃走了"]
+].map(([id, title]) => ({ id, title, code: id.slice(1), unit: +id[1] - 1, hasOld: +id[1] <= 4 }));
 
 const $ = s => document.querySelector(s);
-const v = $("#v"), list = $("#list");
-const mmss = s => Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
-let cur = -1;
+const v = $("#v"), dlg = $("#dlg"), list = $("#list");
+let cur = 0, ver = "new";
 
 UNITS.forEach((name, u) => {
   const h = document.createElement("h2"); h.textContent = name; list.appendChild(h);
   const g = document.createElement("div"); g.className = "grid"; list.appendChild(g);
   LESSONS.forEach((l, i) => {
     if (l.unit !== u) return;
-    const b = document.createElement("button");
-    b.className = "card"; b.dataset.i = i;
-    b.innerHTML = `<div class="thumb"><img loading="lazy" src="posters/${l.id}.jpg" alt="">
-      <span class="playing">播放中</span><span class="dur">${mmss(l.sec)}</span></div>
-      <div class="meta"><small>D冊 ${l.code}</small><div>${l.title}</div></div>`;
-    b.onclick = () => select(i, true);
-    g.appendChild(b);
+    const c = document.createElement("div"); c.className = "card";
+    c.innerHTML = `<div class="thumb"><img loading="lazy" src="posters/new/${l.id}.jpg" alt=""></div>
+      <div class="meta"><small>D冊 ${l.code}</small><div>${l.title}</div></div>
+      <div class="vbtns"><button class="vbtn new" data-i="${i}" data-v="new">▶ 新版</button>
+      <button class="vbtn" data-i="${i}" data-v="old" ${l.hasOld ? "" : 'disabled title="此課沒有舊版"'}>▶ 舊版</button></div>`;
+    g.appendChild(c);
   });
 });
+list.addEventListener("click", e => {
+  const b = e.target.closest(".vbtn"); if (!b || b.disabled) return;
+  openVideo(+b.dataset.i, b.dataset.v, 0);
+});
 
-function select(i, play) {
-  if (i < 0 || i >= LESSONS.length) return;
-  cur = i;
+function openVideo(i, vv, t) {
+  cur = i; ver = vv;
   const l = LESSONS[i];
-  v.poster = `posters/${l.id}.jpg`;
-  v.src = `videos/${l.id}.mp4`;
+  if (!dlg.open) dlg.showModal();
+  v.poster = `posters/${vv}/${l.id}.jpg`;
+  v.src = `videos/${vv}/${l.id}.mp4`;
   v.playbackRate = +$("#rate").value;
+  if (t > 0) v.addEventListener("loadedmetadata", () => { v.currentTime = Math.min(t, v.duration || t); }, { once: true });
   $("#nowUnit").textContent = `${UNITS[l.unit]}｜D冊 ${l.code}`;
   $("#nowTitle").textContent = l.title;
-  $("#prev").disabled = i === 0;
-  $("#next").disabled = i === LESSONS.length - 1;
-  document.querySelectorAll(".card").forEach(c => c.classList.toggle("active", +c.dataset.i === i));
-  history.replaceState(null, "", "#" + l.id);
-  document.title = `D冊 ${l.code} ${l.title}｜KIBO 教學影片`;
-  if (play) { v.play().catch(() => {}); $(".player").scrollIntoView({ behavior: "smooth", block: "start" }); }
+  $("#tNew").classList.toggle("on", vv === "new");
+  $("#tOld").classList.toggle("on", vv === "old");
+  $("#tOld").disabled = !l.hasOld;
+  $("#verNote").textContent = vv === "new" ? "新版：可可老師（綠幕分層、模擬器示範）" : "舊版：Dora 老師（第一版）";
+  history.replaceState(null, "", `#${l.id}/${vv}`);
+  document.title = `D冊 ${l.code} ${l.title}（${vv === "new" ? "新版" : "舊版"}）｜KIBO 教學影片`;
+  v.play().catch(() => {});
 }
+$("#tNew").onclick = () => ver !== "new" && openVideo(cur, "new", v.currentTime);
+$("#tOld").onclick = () => ver !== "old" && openVideo(cur, "old", v.currentTime);
+$("#close").onclick = () => dlg.close();
+dlg.addEventListener("close", () => {
+  if (dlg.open) return;
+  v.pause(); v.removeAttribute("src"); v.load();
+  history.replaceState(null, "", location.pathname);
+  document.title = "KIBO D冊教學影片｜檢視用";
+});
+dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+$("#rate").onchange = e => { v.playbackRate = +e.target.value; };
 
-$("#prev").onclick = () => select(cur - 1, true);
-$("#next").onclick = () => select(cur + 1, true);
-$("#rate").onchange = e => v.playbackRate = +e.target.value;
-v.addEventListener("ended", () => { if ($("#auto").checked && cur < LESSONS.length - 1) select(cur + 1, true); });
-
-const start = LESSONS.findIndex(l => l.id === location.hash.slice(1));
-select(start < 0 ? 0 : start, false);
+const m = location.hash.slice(1).split("/");
+const k = LESSONS.findIndex(l => l.id === m[0]);
+if (k >= 0) openVideo(k, m[1] === "old" && LESSONS[k].hasOld ? "old" : "new", 0);
 </script>
 </body>
 </html>
