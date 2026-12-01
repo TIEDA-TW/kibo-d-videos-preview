@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>KIBO D冊教學影片｜檢視用</title>
+<title>KIBO 教學影片｜檢視用</title>
 <style>
   :root {
     --bg: #f6f4ef; --card: #ffffff; --ink: #22262b; --muted: #6b7178;
@@ -18,28 +18,39 @@
   body { margin: 0; background: var(--bg); color: var(--ink);
     font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", system-ui, sans-serif; line-height: 1.5; }
   .wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px 48px; }
-  header { padding: 22px 0 14px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+  header { padding: 22px 0 6px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
   h1 { font-size: 1.35rem; margin: 0; }
-  header p { margin: 0; color: var(--muted); font-size: .9rem; }
-  button { font: inherit; cursor: pointer; }
+  header p { margin: 0; color: var(--muted); font-size: .9rem; flex: 1; min-width: 240px; }
+  button, a.btn { font: inherit; cursor: pointer; text-decoration: none; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 1px solid var(--line);
+    background: transparent; color: var(--ink); border-radius: 999px; padding: 6px 12px; font-size: .85rem; white-space: nowrap; }
+  .btn.main { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
+  .btn:hover:not(:disabled) { filter: brightness(1.08); border-color: var(--accent); }
+  .btn:disabled { opacity: .5; cursor: default; }
+  .btn.big { padding: 9px 18px; font-size: .95rem; }
+  #allNote { width: 100%; color: var(--muted); font-size: .82rem; min-height: 1.2em; }
 
-  h2 { font-size: 1rem; margin: 26px 0 10px; display: flex; align-items: center; gap: 8px; }
-  h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  .tabs { display: flex; gap: 6px; border-bottom: 2px solid var(--line); margin-top: 8px; overflow-x: auto; }
+  .tab { border: 0; background: transparent; color: var(--muted); padding: 10px 18px; font-size: 1rem; font-weight: 600;
+    border-bottom: 3px solid transparent; margin-bottom: -2px; white-space: nowrap; }
+  .tab small { font-weight: 400; font-size: .75rem; margin-left: 4px; }
+  .tab[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); }
+  .tab:disabled { opacity: .55; cursor: default; }
+
+  h2 { font-size: 1rem; margin: 26px 0 10px; display: flex; align-items: center; gap: 10px; }
+  h2::after { content: ""; flex: 1; height: 1px; background: var(--line); order: 1; }
+  h2 .btn { order: 2; font-weight: 400; }
   .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
   @media (max-width: 860px) { .grid { grid-template-columns: repeat(2, 1fr); } }
   .card { display: flex; flex-direction: column; border-radius: 12px; overflow: hidden;
     background: var(--card); color: var(--ink); box-shadow: 0 0 0 1px var(--line); }
-  .thumb { aspect-ratio: 16 / 9; background: var(--stage); }
+  .thumb { aspect-ratio: 16 / 9; background: var(--stage); border: 0; padding: 0; display: block; width: 100%; }
   .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .meta { padding: 8px 10px 8px; flex: 1; }
   .meta small { color: var(--muted); font-size: .76rem; }
   .meta div { font-weight: 600; font-size: .95rem; }
   .vbtns { display: flex; gap: 8px; padding: 0 10px 10px; }
-  .vbtn { flex: 1; border: 1px solid var(--line); background: transparent; color: var(--ink);
-    border-radius: 999px; padding: 6px 8px; font-size: .85rem; white-space: nowrap; }
-  .vbtn.new { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
-  .vbtn:hover:not(:disabled) { filter: brightness(1.08); border-color: var(--accent); }
-  .vbtn:disabled { opacity: .35; cursor: default; }
+  .vbtns .btn { flex: 1; }
   footer { margin-top: 32px; color: var(--muted); font-size: .8rem; text-align: center; }
 
   dialog { width: min(960px, 96vw); max-height: 96vh; padding: 0; border: 0; border-radius: 14px;
@@ -50,10 +61,6 @@
   .now { flex: 1; min-width: 0; }
   .now small { display: block; color: var(--muted); font-size: .78rem; }
   .now strong { display: block; font-size: 1.05rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .tabs { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
-  .tab { border: 0; background: transparent; color: var(--ink); padding: 6px 14px; font-size: .85rem; }
-  .tab.on { background: var(--accent); color: var(--accent-ink); font-weight: 600; }
-  .tab:disabled { opacity: .35; cursor: default; }
   .x { border: 1px solid var(--line); background: transparent; color: var(--ink); border-radius: 999px;
     width: 34px; height: 34px; font-size: 1.1rem; line-height: 1; }
   .opts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 0 12px 12px; color: var(--muted); font-size: .85rem; }
@@ -63,93 +70,128 @@
 <body>
 <div class="wrap">
   <header>
-    <h1>KIBO D冊教學影片</h1>
-    <p>共 20 課｜每課可選「新版（可可老師）」或「舊版（Dora 老師）」｜暫時提供檢視用，請勿轉傳</p>
+    <h1>KIBO 教學影片</h1>
+    <p id="info"></p>
+    <button class="btn main big" id="dlAll">⬇ 一鍵下載本冊全部影片</button>
+    <div id="allNote"></div>
   </header>
+  <nav class="tabs" id="tabs" role="tablist"></nav>
   <div id="list"></div>
-  <footer>影片為網頁用 720p 壓縮版，畫質略低於原始 1080p 成片。第 5 單元只有新版。</footer>
+  <footer>影片為網頁用 720p 壓縮版，畫質略低於原始 1080p 成片。每一課只保留最新版本。暫時提供檢視用，請勿轉傳。</footer>
 </div>
 
 <dialog id="dlg">
   <video id="v" controls playsinline preload="metadata"></video>
   <div class="dh">
     <div class="now"><small id="nowUnit"></small><strong id="nowTitle"></strong></div>
-    <div class="tabs"><button class="tab" id="tNew">新版</button><button class="tab" id="tOld">舊版</button></div>
+    <a class="btn" id="dlOne" download>⬇ 下載這部</a>
     <button class="x" id="close" aria-label="關閉">✕</button>
   </div>
   <div class="opts">
     <label>播放速度
       <select id="rate"><option>0.75</option><option selected>1</option><option>1.25</option><option>1.5</option><option>2</option></select>
     </label>
-    <span id="verNote"></span>
   </div>
 </dialog>
 
 <script>
-const UNITS = ["第 1 單元", "第 2 單元", "第 3 單元", "第 4 單元", "第 5 單元"];
-const LESSONS = [
-  ["d1-1","我是小幫手"],["d1-2","親愛的奶奶"],["d1-3","爸爸去上班"],["d1-4","我的媽媽是超人"],
-  ["d2-1","世界真奇妙"],["d2-2","環遊世界"],["d2-3","來玩大富翁"],["d2-4","有趣的節日"],
-  ["d3-1","美麗的天空"],["d3-2","與KIBO共舞"],["d3-3","小小花仙子"],["d3-4","魔法寶盒"],
-  ["d4-1","合作的螞蟻"],["d4-2","小蜜蜂勤做工"],["d4-3","勇敢的狗狗"],["d4-4","小鷹快飛"],
-  ["d5-1","毛毛蟲變變變"],["d5-2","三隻小豬"],["d5-3","KIBO野獸國"],["d5-4","小金魚逃走了"]
-].map(([id, title]) => ({ id, title, code: id.slice(1), unit: +id[1] - 1, hasOld: +id[1] <= 4 }));
+// 每一冊：updated = 更新日期（還沒做好的冊留空字串）；units = 5 個單元名；titles = 20 課課名（依 1-1…5-4 順序）
+const BOOKS = {
+  D: { updated: "2026-12-01",
+    units: ["親愛的家人", "環遊世界大冒險", "小小藝術家", "動物的家", "我會說故事"],
+    titles: ["我是小幫手","親愛的奶奶","爸爸去上班","我的媽媽是超人","世界真奇妙","環遊世界","來玩大富翁","有趣的節日",
+      "美麗的天空","與KIBO共舞","小小花仙子","魔法寶盒","合作的螞蟻","小蜜蜂勤做工","勇敢的狗狗","小鷹快飛",
+      "毛毛蟲變變變","三隻小豬","KIBO野獸國","小金魚逃走了"] },
+  C: { updated: "", units: [], titles: [] },
+  B: { updated: "", units: [], titles: [] },
+  A: { updated: "", units: [], titles: [] }
+};
+const NUM = "一二三四五";
+const lessonsOf = b => BOOKS[b].titles.map((title, i) => {
+  const code = `${Math.floor(i / 4) + 1}-${i % 4 + 1}`, id = b.toLowerCase() + code;
+  return { id, title, code, book: b, unit: Math.floor(i / 4), src: `videos/${id}.mp4`, file: `KIBO_${b}冊${code}_${title}.mp4` };
+});
 
 const $ = s => document.querySelector(s);
-const v = $("#v"), dlg = $("#dlg"), list = $("#list");
-let cur = 0, ver = "new";
+const v = $("#v"), dlg = $("#dlg"), list = $("#list"), tabs = $("#tabs");
+let book = "D", LESSONS = [];
 
-UNITS.forEach((name, u) => {
-  const h = document.createElement("h2"); h.textContent = name; list.appendChild(h);
-  const g = document.createElement("div"); g.className = "grid"; list.appendChild(g);
-  LESSONS.forEach((l, i) => {
-    if (l.unit !== u) return;
-    const c = document.createElement("div"); c.className = "card";
-    c.innerHTML = `<div class="thumb"><img loading="lazy" src="posters/new/${l.id}.jpg" alt=""></div>
-      <div class="meta"><small>D冊 ${l.code}</small><div>${l.title}</div></div>
-      <div class="vbtns"><button class="vbtn new" data-i="${i}" data-v="new">▶ 新版</button>
-      <button class="vbtn" data-i="${i}" data-v="old" ${l.hasOld ? "" : 'disabled title="此課沒有舊版"'}>▶ 舊版</button></div>`;
-    g.appendChild(c);
+function save(href, name) {
+  const a = document.createElement("a"); a.href = href; a.download = name; a.style.display = "none";
+  document.body.appendChild(a); a.click(); a.remove();
+}
+let busy = false;
+async function saveMany(items, label) {
+  if (busy) return; busy = true; $("#dlAll").disabled = true;
+  for (let i = 0; i < items.length; i++) {
+    $("#allNote").textContent = `${label}：開始下載第 ${i + 1}／${items.length} 部…（瀏覽器若詢問「是否允許下載多個檔案」，請按允許）`;
+    save(items[i].src, items[i].file);
+    await new Promise(r => setTimeout(r, 1200));
+  }
+  $("#allNote").textContent = `${label}：${items.length} 部影片已開始下載（每部約 15–20 MB），請到瀏覽器的下載清單查看進度。`;
+  busy = false; $("#dlAll").disabled = false;
+}
+
+Object.keys(BOOKS).forEach(b => {
+  const t = document.createElement("button"); t.className = "tab"; t.dataset.b = b; t.setAttribute("role", "tab");
+  t.innerHTML = `${b} 冊` + (BOOKS[b].updated ? "" : "<small>製作中</small>");
+  t.disabled = !BOOKS[b].updated; t.onclick = () => show(b, true);
+  tabs.appendChild(t);
+});
+
+function show(b, setHash) {
+  book = b; LESSONS = lessonsOf(b); const B = BOOKS[b];
+  tabs.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-selected", t.dataset.b === b));
+  $("#info").textContent = `${b} 冊共 ${LESSONS.length} 課｜可可老師版（${B.updated} 更新）`;
+  $("#allNote").textContent = ""; list.textContent = "";
+  B.units.forEach((name, u) => {
+    const h = document.createElement("h2"); h.append(`第${NUM[u]}單元　${name}`);
+    const z = document.createElement("button"); z.className = "btn"; z.textContent = "⬇ 下載本單元";
+    z.onclick = () => saveMany(LESSONS.filter(l => l.unit === u), `第${NUM[u]}單元`); h.appendChild(z); list.appendChild(h);
+    const g = document.createElement("div"); g.className = "grid"; list.appendChild(g);
+    LESSONS.forEach((l, i) => {
+      if (l.unit !== u) return;
+      const c = document.createElement("div"); c.className = "card";
+      c.innerHTML = `<button class="thumb" data-i="${i}" aria-label="播放 ${l.title}"><img loading="lazy" src="posters/${l.id}.jpg" alt=""></button>
+        <div class="meta"><small>${b}冊 ${l.code}</small><div>${l.title}</div></div>
+        <div class="vbtns"><button class="btn main" data-i="${i}">▶ 播放</button>
+        <a class="btn" href="${l.src}" download="${l.file}">⬇ 下載</a></div>`;
+      g.appendChild(c);
+    });
   });
-});
+  if (setHash) history.replaceState(null, "", `#${b.toLowerCase()}`);
+}
 list.addEventListener("click", e => {
-  const b = e.target.closest(".vbtn"); if (!b || b.disabled) return;
-  openVideo(+b.dataset.i, b.dataset.v, 0);
+  const b = e.target.closest("button[data-i]"); if (b) openVideo(+b.dataset.i);
 });
+$("#dlAll").onclick = () => saveMany(LESSONS, `${book} 冊`);
 
-function openVideo(i, vv, t) {
-  cur = i; ver = vv;
+function openVideo(i) {
   const l = LESSONS[i];
   if (!dlg.open) dlg.showModal();
-  v.poster = `posters/${vv}/${l.id}.jpg`;
-  v.src = `videos/${vv}/${l.id}.mp4`;
-  v.playbackRate = +$("#rate").value;
-  if (t > 0) v.addEventListener("loadedmetadata", () => { v.currentTime = Math.min(t, v.duration || t); }, { once: true });
-  $("#nowUnit").textContent = `${UNITS[l.unit]}｜D冊 ${l.code}`;
+  v.poster = `posters/${l.id}.jpg`; v.src = l.src; v.playbackRate = +$("#rate").value;
+  $("#nowUnit").textContent = `第${NUM[l.unit]}單元　${BOOKS[l.book].units[l.unit]}｜${l.book}冊 ${l.code}`;
   $("#nowTitle").textContent = l.title;
-  $("#tNew").classList.toggle("on", vv === "new");
-  $("#tOld").classList.toggle("on", vv === "old");
-  $("#tOld").disabled = !l.hasOld;
-  $("#verNote").textContent = vv === "new" ? "新版：可可老師（綠幕分層、模擬器示範）" : "舊版：Dora 老師（第一版）";
-  history.replaceState(null, "", `#${l.id}/${vv}`);
-  document.title = `D冊 ${l.code} ${l.title}（${vv === "new" ? "新版" : "舊版"}）｜KIBO 教學影片`;
+  $("#dlOne").href = l.src; $("#dlOne").download = l.file;
+  history.replaceState(null, "", `#${l.id}`);
+  document.title = `${l.book}冊 ${l.code} ${l.title}｜KIBO 教學影片`;
   v.play().catch(() => {});
 }
-$("#tNew").onclick = () => ver !== "new" && openVideo(cur, "new", v.currentTime);
-$("#tOld").onclick = () => ver !== "old" && openVideo(cur, "old", v.currentTime);
 $("#close").onclick = () => dlg.close();
 dlg.addEventListener("close", () => {
   if (dlg.open) return;
   v.pause(); v.removeAttribute("src"); v.load();
-  history.replaceState(null, "", location.pathname);
-  document.title = "KIBO D冊教學影片｜檢視用";
+  history.replaceState(null, "", `#${book.toLowerCase()}`);
+  document.title = "KIBO 教學影片｜檢視用";
 });
 dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
 $("#rate").onchange = e => { v.playbackRate = +e.target.value; };
 
-const m = location.hash.slice(1).split("/");
-const k = LESSONS.findIndex(l => l.id === m[0]);
-if (k >= 0) openVideo(k, m[1] === "old" && LESSONS[k].hasOld ? "old" : "new", 0);
+// 網址 #c 開 C 冊；#d1-3 直接播放 D冊1-3
+const h = location.hash.slice(1).split("/")[0], hb = (h[0] || "").toUpperCase();
+show(BOOKS[hb] && BOOKS[hb].updated ? hb : Object.keys(BOOKS).find(b => BOOKS[b].updated), false);
+const k = LESSONS.findIndex(l => l.id === h);
+if (k >= 0) openVideo(k);
 </script>
 </body>
 </html>
